@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mindwise Life Guide Coaching — A calmer way to live</title>
+  <meta name="description" content="Compassionate mindfulness coaching to help you slow down, reconnect, and live with intention." />
+
+  <!-- Friendly, caring fonts: rounded display + warm body -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      /* Cool & calming palette: dusty blue, lavender, white */
+      --cream: #fbfaf7;
+      --white: #ffffff;
+      --mist: #eef1f6;        /* very pale blue-grey */
+      --lavender-50: #f3effb;
+      --lavender-100: #e6dff5;
+      --lavender-300: #b9a7dc;
+      --lavender-500: #8c75c0;
+      --blue-100: #dde6ef;
+      --blue-300: #a8bdd2;
+      --blue-500: #6a87a6;
+      --blue-700: #3f5872;
+      --ink: #2c3e50;
+      --ink-soft: #5b6b7e;
+      --shadow: 0 10px 30px rgba(63, 88, 114, 0.08);
+      --shadow-lg: 0 20px 50px rgba(63, 88, 114, 0.12);
+      --radius: 22px;
+      --radius-sm: 14px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: 'Nunito', system-ui, -apple-system, sans-serif;
+      font-weight: 400;
+      color: var(--ink);
+      background: var(--cream);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Fraunces', Georgia, serif;
+      font-weight: 600;
+      color: var(--blue-700);
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+      margin: 0 0 0.5em;
+    }
+
+    h1 { font-size: clamp(2.4rem, 5vw, 3.8rem); font-weight: 600; }
+    h2 { font-size: clamp(1.8rem, 3.5vw, 2.6rem); }
+    h3 { font-size: 1.35rem; }
+
+    p { margin: 0 0 1em; color: var(--ink-soft); }
+
+    a { color: var(--lavender-500); text-decoration: none; }
+    a:hover { color: var(--blue-700); }
+
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ---------- Navigation ---------- */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(251, 250, 247, 0.85);
+      backdrop-filter: saturate(180%) blur(12px);
+      border-bottom: 1px solid rgba(168, 189, 210, 0.2);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 0;
+    }
+    .logo {
+      font-family: 'Fraunces', serif;
+      font-weight: 600;
+      font-size: 1.35rem;
+      color: var(--blue-700);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .logo-mark {
+      width: 36px; height: 36px;
+      background: linear-gradient(135deg, var(--lavender-300), var(--blue-300));
+      border-radius: 50%;
+      position: relative;
+      box-shadow: var(--shadow);
+    }
+    .logo-mark::after {
+      content: "";
+      position: absolute; inset: 8px;
+      background: var(--cream);
+      border-radius: 50%;
+    }
+    .nav-links { display: flex; gap: 28px; align-items: center; }
+    .nav-links a {
+      color: var(--ink-soft);
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+    .nav-links a:hover { color: var(--blue-700); }
+    .btn {
+      display: inline-block;
+      padding: 12px 24px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.95rem;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-primary {
+      background: var(--blue-700);
+      color: var(--white);
+      box-shadow: var(--shadow);
+    }
+    .btn-primary:hover {
+      background: var(--lavender-500);
+      color: var(--white);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lg);
+    }
+    .btn-soft {
+      background: var(--lavender-100);
+      color: var(--blue-700);
+    }
+    .btn-soft:hover { background: var(--lavender-300); color: var(--white); }
+
+    .nav-toggle { display: none; background: none; border: none; font-size: 1.5rem; color: var(--blue-700); cursor: pointer; }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      position: relative;
+      padding: 80px 0 100px;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: -120px; right: -120px;
+      width: 480px; height: 480px;
+      background: radial-gradient(circle, var(--lavender-100) 0%, transparent 70%);
+      border-radius: 50%;
+      z-index: 0;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      bottom: -160px; left: -120px;
+      width: 420px; height: 420px;
+      background: radial-gradient(circle, var(--blue-100) 0%, transparent 70%);
+      border-radius: 50%;
+      z-index: 0;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 60px;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+    .eyebrow {
+      display: inline-block;
+      background: var(--lavender-100);
+      color: var(--lavender-500);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      margin-bottom: 18px;
+    }
+    .hero h1 em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--lavender-500);
+    }
+    .hero p.lead {
+      font-size: 1.15rem;
+      max-width: 520px;
+      margin-bottom: 28px;
+    }
+    .hero-cta {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .hero-image {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      aspect-ratio: 4 / 5;
+    }
+    .hero-image img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .hero-badge {
+      position: absolute;
+      bottom: 24px; left: 24px;
+      background: rgba(255,255,255,0.92);
+      padding: 14px 18px;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      color: var(--blue-700);
+      box-shadow: var(--shadow);
+      display: flex; gap: 10px; align-items: center;
+    }
+    .hero-badge .dot {
+      width: 10px; height: 10px;
+      background: var(--lavender-500);
+      border-radius: 50%;
+      animation: pulse 2.4s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.4); }
+    }
+
+    /* ---------- Trust strip ---------- */
+    .trust {
+      background: var(--mist);
+      padding: 28px 0;
+      text-align: center;
+    }
+    .trust p {
+      margin: 0;
+      font-size: 0.9rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--blue-500);
+      font-weight: 600;
+    }
+
+    /* ---------- Sections ---------- */
+    section { padding: 90px 0; }
+
+    .section-head {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 56px;
+    }
+    .section-head .eyebrow { margin-bottom: 14px; }
+
+    /* ---------- Services / Cards ---------- */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+    .card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 32px;
+      box-shadow: var(--shadow);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      border: 1px solid rgba(168, 189, 210, 0.15);
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+    }
+    .card-icon {
+      width: 56px; height: 56px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, var(--lavender-100), var(--blue-100));
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 20px;
+      font-size: 1.6rem;
+    }
+    .card h3 { margin-bottom: 10px; }
+    .card p { font-size: 0.98rem; }
+
+    /* ---------- About ---------- */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 60px;
+      align-items: center;
+    }
+    .about-image {
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      aspect-ratio: 4/5;
+    }
+    .about-image img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+    }
+    .about blockquote {
+      border-left: 3px solid var(--lavender-300);
+      padding: 4px 0 4px 20px;
+      margin: 24px 0;
+      font-family: 'Fraunces', serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      color: var(--blue-700);
+    }
+
+    /* ---------- Approach (steps) ---------- */
+    .approach {
+      background: linear-gradient(180deg, var(--lavender-50), var(--cream));
+    }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+    }
+    .step {
+      text-align: center;
+      padding: 24px;
+    }
+    .step-num {
+      display: inline-flex;
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      background: var(--white);
+      color: var(--lavender-500);
+      align-items: center; justify-content: center;
+      font-family: 'Fraunces', serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    /* ---------- Testimonial ---------- */
+    .testimonial-card {
+      max-width: 760px;
+      margin: 0 auto;
+      background: var(--white);
+      padding: 48px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+    .testimonial-card .quote {
+      font-family: 'Fraunces', serif;
+      font-style: italic;
+      font-size: 1.35rem;
+      color: var(--blue-700);
+      line-height: 1.5;
+      margin-bottom: 24px;
+    }
+    .testimonial-meta {
+      display: flex; gap: 14px; align-items: center; justify-content: center;
+    }
+    .avatar {
+      width: 52px; height: 52px;
+      border-radius: 50%;
+      background-size: cover;
+      background-position: center;
+      box-shadow: var(--shadow);
+    }
+    .testimonial-meta strong { color: var(--blue-700); display: block; }
+    .testimonial-meta span { color: var(--ink-soft); font-size: 0.9rem; }
+
+    /* ---------- CTA ---------- */
+    .cta {
+      background: linear-gradient(135deg, var(--blue-700), var(--lavender-500));
+      color: var(--white);
+      text-align: center;
+      border-radius: var(--radius);
+      padding: 70px 30px;
+      margin: 60px auto;
+      max-width: 1080px;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta h2, .cta p { color: var(--white); }
+    .cta p { opacity: 0.9; max-width: 520px; margin: 0 auto 28px; }
+    .cta .btn-primary {
+      background: var(--white);
+      color: var(--blue-700);
+    }
+    .cta .btn-primary:hover {
+      background: var(--lavender-100);
+      color: var(--blue-700);
+    }
+
+    /* ---------- Footer ---------- */
+    footer {
+      background: var(--mist);
+      padding: 60px 0 30px;
+      color: var(--ink-soft);
+      font-size: 0.95rem;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+    .footer-grid h4 {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--blue-700);
+      margin-bottom: 14px;
+    }
+    .footer-grid ul { list-style: none; padding: 0; margin: 0; }
+    .footer-grid li { margin-bottom: 8px; }
+    .footer-grid a { color: var(--ink-soft); }
+    .footer-grid a:hover { color: var(--lavender-500); }
+    .footer-bottom {
+      border-top: 1px solid rgba(168, 189, 210, 0.3);
+      padding-top: 24px;
+      text-align: center;
+      font-size: 0.85rem;
+    }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 900px) {
+      .hero-grid, .about-grid { grid-template-columns: 1fr; gap: 40px; }
+      .cards, .steps { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      section { padding: 64px 0; }
+      .hero { padding: 50px 0 70px; }
+      .nav-links { display: none; }
+      .nav-toggle { display: block; }
+      .testimonial-card { padding: 32px 24px; }
+    }
+    @media (max-width: 540px) {
+      .footer-grid { grid-template-columns: 1fr; }
+      .cta { padding: 50px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <header class="nav">
+    <div class="container nav-inner">
+      <div class="logo">
+        <span class="logo-mark" aria-hidden="true"></span>
+        <span>Mindwise</span>
+      </div>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#about">About</a>
+        <a href="#services">Coaching</a>
+        <a href="#approach">Approach</a>
+        <a href="#stories">Stories</a>
+        <a href="#contact" class="btn btn-soft">Book a chat</a>
+      </nav>
+      <button class="nav-toggle" aria-label="Toggle menu">☰</button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow">Mindfulness · Life Coaching</span>
+        <h1>A calmer way to <em>show up</em> for your own life.</h1>
+        <p class="lead">
+          Gentle, one-to-one coaching rooted in mindfulness — to help you slow down,
+          quiet the inner noise, and rediscover what truly matters to you.
+        </p>
+        <div class="hero-cta">
+          <a href="#contact" class="btn btn-primary">Book a free intro call</a>
+          <a href="#services" class="btn btn-soft">Explore coaching</a>
+        </div>
+      </div>
+
+      <div class="hero-image">
+        <img
+          src="https://images.unsplash.com/photo-1499209974431-9dddcece7f88?auto=format&fit=crop&w=900&q=80"
+          alt="A peaceful person sitting calmly in soft natural light"
+          loading="lazy"
+        />
+        <div class="hero-badge">
+          <span class="dot" aria-hidden="true"></span>
+          <span>Now welcoming new clients</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST STRIP -->
+  <div class="trust">
+    <div class="container">
+      <p>Certified Mindfulness Coach · Trauma-Informed · Compassion-Centred</p>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about" class="about">
+    <div class="container about-grid">
+      <div class="about-image">
+        <img
+          src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=800&q=80"
+          alt="A coach speaking warmly with a client"
+          loading="lazy"
+        />
+      </div>
+      <div>
+        <span class="eyebrow">About Mindwise</span>
+        <h2>Coaching that meets you exactly where you are.</h2>
+        <p>
+          Life moves quickly. Between work, relationships and everything in between,
+          it's easy to feel disconnected from yourself. Mindwise is a soft place to
+          pause — to breathe, reflect, and gently steer your life back toward what feels true.
+        </p>
+        <blockquote>
+          "You don't have to figure it all out alone. Together, we'll find the next kind step."
+        </blockquote>
+        <p>
+          Sessions blend evidence-based mindfulness practices with warm, judgement-free
+          conversation. No pressure, no fixing — just space to remember who you are.
+        </p>
+        <a href="#contact" class="btn btn-soft" style="margin-top: 8px;">Meet your coach →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" style="background: var(--white);">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Ways we can work together</span>
+        <h2>Simple, supportive coaching offerings</h2>
+        <p>Choose the path that feels right for this season of your life.</p>
+      </div>
+
+      <div class="cards">
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">🌿</div>
+          <h3>1:1 Mindful Coaching</h3>
+          <p>
+            Six-week and twelve-week journeys for navigating stress, change or burnout —
+            with kindness as the compass.
+          </p>
+        </article>
+
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">🌙</div>
+          <h3>Stillness Sessions</h3>
+          <p>
+            Single, hour-long mindfulness sessions for when life feels too loud and
+            you just need a moment to land.
+          </p>
+        </article>
+
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">🤍</div>
+          <h3>Group Circles</h3>
+          <p>
+            Small, gentle groups that meet weekly — quiet community for those walking
+            similar paths.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- APPROACH -->
+  <section id="approach" class="approach">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">How it works</span>
+        <h2>A gentle three-step beginning</h2>
+        <p>No long forms, no pressure. Just a soft start.</p>
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">01</div>
+          <h3>Say hello</h3>
+          <p>Book a free 20-minute intro call. We'll just chat — no commitment, no agenda.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">02</div>
+          <h3>Find your rhythm</h3>
+          <p>If it feels like a fit, we shape sessions around what you actually need right now.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">03</div>
+          <h3>Walk forward, kindly</h3>
+          <p>Each session leaves you with one small, doable practice for the week ahead.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIAL -->
+  <section id="stories">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Kind words</span>
+        <h2>What clients are saying</h2>
+      </div>
+      <div class="testimonial-card">
+        <p class="quote">
+          "I came in feeling overwhelmed and left feeling like I could finally
+          breathe again. Mindwise didn't try to change me — it helped me come home to myself."
+        </p>
+        <div class="testimonial-meta">
+          <div class="avatar" style="background-image: url('https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=80')" aria-hidden="true"></div>
+          <div>
+            <strong>Sarah M.</strong>
+            <span>Client, 12-week journey</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div class="container">
+    <div class="cta" id="contact">
+      <h2>Ready for a softer season?</h2>
+      <p>
+        Book a free, no-pressure intro call. We'll see if Mindwise feels like the right
+        kind of support for you right now.
+      </p>
+      <a href="mailto:hello@mindwiselifeguidecoaching.com" class="btn btn-primary">Book your free call</a>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="logo" style="margin-bottom: 14px;">
+            <span class="logo-mark" aria-hidden="true"></span>
+            <span>Mindwise</span>
+          </div>
+          <p style="max-width: 320px;">
+            A gentle space for mindfulness coaching, meditation, and meaningful conversation.
+          </p>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">Coaching</a></li>
+            <li><a href="#approach">Approach</a></li>
+            <li><a href="#stories">Client stories</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Connect</h4>
+          <ul>
+            <li><a href="mailto:hello@mindwiselifeguidecoaching.com">Email</a></li>
+            <li><a href="#">Instagram</a></li>
+            <li><a href="#">LinkedIn</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Practice</h4>
+          <ul>
+            <li><a href="#">Free meditations</a></li>
+            <li><a href="#">Newsletter</a></li>
+            <li><a href="#">Journal prompts</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        © <span id="year"></span> Mindwise Life Guide Coaching · Made with care
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Simple mobile nav toggle (shows links as a stacked list)
+    const toggle = document.querySelector('.nav-toggle');
+    const links = document.querySelector('.nav-links');
+    toggle?.addEventListener('click', () => {
+      const isOpen = links.style.display === 'flex';
+      links.style.display = isOpen ? 'none' : 'flex';
+      links.style.flexDirection = 'column';
+      links.style.position = 'absolute';
+      links.style.top = '64px';
+      links.style.right = '24px';
+      links.style.background = 'var(--white)';
+      links.style.padding = '20px';
+      links.style.borderRadius = 'var(--radius-sm)';
+      links.style.boxShadow = 'var(--shadow)';
+    });
+  </script>
+</body>
+</html>
